@@ -1,7 +1,7 @@
 # Builds the static browser and publishes it to GitHub Pages.
 # Set the repository variable WISP_URL (Settings → Secrets and variables →
 # Actions → Variables) to your Wisp server, e.g. wss://my-server.onrender.com/wisp/.
-# Without it, the browser asks for the address on first start.
+# Without it, the Render server below is used.
 name: Deploy to GitHub Pages
 
 on:
@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          WISP_URL: ${{ vars.WISP_URL }}
+          WISP_URL: ${{ vars.WISP_URL || 'wss://browser-thing-wisp.onrender.com/wisp/' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
