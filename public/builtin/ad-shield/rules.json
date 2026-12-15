@@ -1,0 +1,2693 @@
+[
+{
+"id": 1,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||doubleclick.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 2,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||googlesyndication.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 3,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||googleadservices.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 4,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adservice.google.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 5,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||pagead2.googlesyndication.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 6,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||google-analytics.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 7,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||googletagservices.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 8,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||googletagmanager.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 9,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adnxs.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 10,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adsrvr.org^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 11,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||advertising.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 12,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||amazon-adsystem.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 13,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||criteo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 14,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||criteo.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 15,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||taboola.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 16,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||outbrain.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 17,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||scorecardresearch.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 18,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||quantserve.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 19,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||moatads.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 20,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||rubiconproject.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 21,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||pubmatic.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 22,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||openx.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 23,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||casalemedia.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 24,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||smartadserver.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 25,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||yieldmo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 26,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||sharethrough.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 27,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||teads.tv^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 28,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adform.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 29,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||bidswitch.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 30,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||contextweb.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 31,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||lijit.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 32,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||sovrn.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 33,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||33across.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 34,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||indexww.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 35,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||media.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 36,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||revcontent.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 37,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||mgid.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 38,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||zedo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 39,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adroll.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 40,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||doubleverify.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 41,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adsafeprotected.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 42,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||hotjar.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 43,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||mouseflow.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 44,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||fullstory.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 45,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||crazyegg.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 46,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||mixpanel.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 47,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||segment.io^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 48,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||segment.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 49,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||amplitude.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 50,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||branch.io^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 51,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adjust.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 52,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||appsflyer.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 53,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||kochava.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 54,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||facebook.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 55,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||connect.facebook.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 56,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||ads-twitter.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 57,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||analytics.twitter.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 58,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||ads.linkedin.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 59,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||px.ads.linkedin.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 60,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||bat.bing.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 61,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||clarity.ms^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 62,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||ads.yahoo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 63,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||analytics.yahoo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 64,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||advertising.yahoo.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 65,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adtech.de^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 66,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||serving-sys.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 67,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||2mdn.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 68,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adcolony.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 69,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||applovin.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 70,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||unityads.unity3d.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 71,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||inmobi.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 72,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||chartboost.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 73,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||popads.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 74,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||popcash.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 75,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||propellerads.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 76,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||exoclick.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 77,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||juicyads.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 78,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||trafficjunky.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 79,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adsterra.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 80,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||hilltopads.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 81,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||onclickads.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 82,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||clickadu.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 83,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||zemanta.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 84,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||nativeads.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 85,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||gumgum.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 86,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||undertone.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 87,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||3lift.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 88,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||triplelift.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 89,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||yieldlab.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 90,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||emxdgt.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 91,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||districtm.io^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 92,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adition.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 93,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||stickyadstv.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 94,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||spotxchange.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 95,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||springserve.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 96,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||newrelic.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 97,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||nr-data.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 98,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||quantcount.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 99,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||chartbeat.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 100,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||chartbeat.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 101,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||parsely.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 102,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||krxd.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 103,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||bluekai.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 104,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||demdex.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 105,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||everesttech.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 106,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||omtrdc.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 107,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||exelator.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 108,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||eyeota.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 109,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||tapad.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 110,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||agkn.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 111,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||rlcdn.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 112,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||crwdcntrl.net^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 113,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||mathtag.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 114,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||turn.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 115,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||simpli.fi^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 116,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||adsymptotic.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+},
+{
+"id": 117,
+"priority": 1,
+"action": {
+"type": "block"
+},
+"condition": {
+"urlFilter": "||bounceexchange.com^",
+"resourceTypes": [
+"script",
+"image",
+"xmlhttprequest",
+"sub_frame",
+"media",
+"ping",
+"other",
+"stylesheet",
+"font",
+"websocket",
+"object"
+]
+}
+}
+]

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Custom Scripts</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icon.svg" alt="" />
+        <div>
+          <h1>Custom Scripts</h1>
+          <p class="muted">Run your own JavaScript or CSS on sites you choose. Changes apply when a page loads.</p>
+        </div>
+        <button id="add" class="primary">New script</button>
+      </header>
+      <div id="list"></div>
+    </main>
+    <template id="tpl">
+      <section class="script">
+        <div class="top">
+          <input class="name" type="text" aria-label="Script name" />
+          <label class="on"><input class="enabled" type="checkbox" /> On</label>
+          <button class="del">Delete</button>
+        </div>
+        <div class="grid">
+          <label>Type
+            <select class="type"><option value="js">JavaScript</option><option value="css">CSS</option></select>
+          </label>
+          <label>Run
+            <select class="runAt"><option value="start">Before the page (document start)</option><option value="end">When the page is ready</option><option value="idle">After everything loads</option></select>
+          </label>
+          <label>Frames
+            <select class="frames"><option value="top">Main page only</option><option value="all">Also inside frames</option></select>
+          </label>
+        </div>
+        <label>Sites, one per line (e.g. <code>example.com</code>, <code>*://*.example.com/*</code>, <code>&lt;all_urls&gt;</code>)
+          <textarea class="matches" rows="2" spellcheck="false"></textarea>
+        </label>
+        <label>Code
+          <textarea class="code" rows="8" spellcheck="false"></textarea>
+        </label>
+        <p class="saved muted"></p>
+      </section>
+    </template>
+    <script src="options.js"></script>
+  </body>
+</html>

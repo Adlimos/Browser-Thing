@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bookmarks</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+    <style>
+      .bm {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .bm:hover {
+        background: var(--chrome-2);
+      }
+      .bm img {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      .bm input[type="text"] {
+        padding: 5px 9px;
+      }
+      .bm .t {
+        flex: 1;
+        min-width: 0;
+      }
+      .bm .u {
+        flex: 1.4;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Bookmarks</h1>
+      <p class="lead">Press Ctrl+D or the star in the address bar to bookmark a page. Edit names and addresses here.</p>
+      <div id="list"></div>
+    </div>
+    <script>
+      if (window.BT) {
+        let list = BT.bookmarks;
+        const persist = () => BT.setBookmarks(list);
+        const render = () => {
+          const box = document.getElementById("list");
+          if (!list.length) return box.replaceChildren(h("div", { class: "card empty" }, "No bookmarks yet."));
+          box.replaceChildren(
+            ...list.map((b, i) =>
+              h(
+                "div",
+                { class: "bm" },
+                h("img", { src: favicon(b.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") }),
+                h("input", { type: "text", class: "t", value: b.title, "aria-label": "Bookmark name", onchange: (e) => ((b.title = e.target.value), persist()) }),
+                h("input", { type: "text", class: "u", value: b.url, "aria-label": "Bookmark address", onchange: (e) => ((b.url = BT.toUrl(e.target.value) || b.url), persist()) }),
+                h("button", { class: "btn", onclick: () => BT.open(b.url, true) }, "Open"),
+                h("button", { class: "btn", disabled: i === 0, "aria-label": "Move up", onclick: () => (list.splice(i - 1, 0, list.splice(i, 1)[0]), persist(), render()) }, "↑"),
+                h("button", { class: "btn danger", onclick: () => ((list = list.filter((x) => x !== b)), persist(), render()) }, "Delete")
+              )
+            )
+          );
+        };
+        render();
+      }
+    </script>
+  </body>
+</html>

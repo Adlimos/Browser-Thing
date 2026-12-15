@@ -1,0 +1,15 @@
+html.bt-dark-mode {
+  filter: invert(0.9) hue-rotate(180deg) !important;
+  background: #fff !important;
+}
+html.bt-dark-mode img,
+html.bt-dark-mode video,
+html.bt-dark-mode picture,
+html.bt-dark-mode canvas,
+html.bt-dark-mode iframe,
+html.bt-dark-mode embed,
+html.bt-dark-mode object,
+html.bt-dark-mode svg image,
+html.bt-dark-mode [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}

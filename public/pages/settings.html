@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+    <style>
+      .setting {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .setting:last-child {
+        border-bottom: 0;
+      }
+      .setting .grow p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .card {
+        padding: 4px 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Settings</h1>
+      <p class="lead">Changes save straight away.</p>
+      <h2>General</h2>
+      <div class="card" id="general"></div>
+      <h2>Proxy</h2>
+      <div class="card" id="proxy"></div>
+      <h2>Data</h2>
+      <div class="card" id="data"></div>
+    </div>
+    <script>
+      if (window.BT) {
+        const s = BT.settings;
+        const setting = (title, help, control) => h("div", { class: "setting" }, h("div", { class: "grow" }, h("strong", {}, title), help ? h("p", {}, help) : null), control);
+        const select = (value, options, onchange, label) =>
+          h("select", { onchange: (e) => onchange(e.target.value), "aria-label": label }, Object.entries(options).map(([v, t]) => h("option", { value: v, selected: v === value }, t)));
+        const saved = (msg = "Saved") => BT.toast({ title: msg, timeout: 1500 });
+
+        document.getElementById("general").append(
+          setting("Search engine", "Used when you type something that isn't a web address.", select(s.searchEngine, Object.fromEntries(Object.entries(BT.SEARCH).map(([k, v]) => [k, v.name])), (v) => BT.setSettings({ searchEngine: v }).then(() => saved()), "Search engine")),
+          setting(
+            "Home page",
+            "Opens on new tabs and the home button. Use bt://newtab for the built-in page.",
+            h("input", {
+              type: "text",
+              value: s.homepage,
+              "aria-label": "Home page",
+              style: "width:260px",
+              onchange: (e) => BT.setSettings({ homepage: BT.toUrl(e.target.value) || "bt://newtab" }).then(() => saved()),
+            })
+          ),
+          setting("Theme", null, select(s.theme, { dark: "Dark", light: "Light" }, (v) => BT.setSettings({ theme: v }).then(() => (document.documentElement.dataset.theme = v)), "Theme")),
+          setting("Show bookmarks bar", null, toggle(s.showBookmarksBar, (v) => BT.setSettings({ showBookmarksBar: v }), "Show bookmarks bar")),
+          setting("Reopen tabs on start", "Bring back the tabs you had open last time.", toggle(s.restoreTabs, (v) => BT.setSettings({ restoreTabs: v }), "Reopen tabs on start"))
+        );
+
+        document.getElementById("proxy").append(
+          setting(
+            "Transport",
+            "How the proxy reaches websites. Both encrypt traffic end to end through the Wisp server. Epoxy can stop responding when several sites fail to connect at once; if pages stop loading with it, switch back.",
+            select(s.transport, { libcurl: "libcurl.js (default)", epoxy: "Epoxy" }, (v) => BT.setSettings({ transport: v }).then(() => saved("Transport switched. Reload tabs to use it.")), "Transport")
+          )
+        );
+
+        document.getElementById("data").append(
+          setting(
+            "Clear browsing history",
+            null,
+            h("button", { class: "btn", onclick: async () => (await BT.setHistory([]), saved("History cleared")) }, "Clear")
+          ),
+          setting(
+            "Restore built-in extensions",
+            "Reinstalls Ad Shield, Dark Mode and Custom Scripts if you removed them.",
+            h("button", { class: "btn", onclick: async () => (await BT.reinstallBuiltins(), saved("Built-in extensions restored")) }, "Restore")
+          ),
+          setting(
+            "Reset everything",
+            "Deletes all extensions, bookmarks, history, settings and site data stored by the proxy.",
+            h(
+              "button",
+              {
+                class: "btn danger",
+                onclick: async () => {
+                  if (!confirm("Reset Browser-Thing? This deletes everything.")) return;
+                  const regs = await navigator.serviceWorker.getRegistrations();
+                  for (const r of regs) await r.unregister();
+                  const dbs = indexedDB.databases ? await indexedDB.databases() : [{ name: "browser-thing" }];
+                  for (const d of dbs) indexedDB.deleteDatabase(d.name);
+                  localStorage.clear();
+                  BT.restart();
+                },
+              },
+              "Reset"
+            )
+          )
+        );
+      }
+    </script>
+  </body>
+</html>

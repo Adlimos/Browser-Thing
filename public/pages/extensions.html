@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Extensions</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+    <style>
+      #drop {
+        border: 2px dashed var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        text-align: center;
+        color: var(--muted);
+        transition: border-color 0.15s, background 0.15s;
+      }
+      #drop.over {
+        border-color: var(--accent);
+        background: rgba(138, 180, 255, 0.07);
+      }
+      .install-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+        align-items: center;
+      }
+      #store-id {
+        flex: 1;
+        min-width: 240px;
+      }
+      .ext-card .ext-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: var(--chrome);
+        padding: 6px;
+        flex: none;
+      }
+      .ext-card .name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .ext-card .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .ext-card .desc {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+      .ext-card .ext-icon.letter {
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .ext-card.off .ext-icon {
+        filter: grayscale(1);
+        opacity: 0.6;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      details {
+        margin-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .errors {
+        max-height: 220px;
+        overflow: auto;
+        font: 12px ui-monospace, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+        background: var(--field);
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 8px;
+        color: var(--danger);
+      }
+      #status {
+        min-height: 20px;
+        margin-top: 10px;
+      }
+      #status.err {
+        color: var(--danger);
+      }
+      .search-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Extensions</h1>
+      <p class="lead">
+        Chrome extensions run here with partial support. Page scripts, styles, storage, messaging, popups, tabs and network blocking work.
+        Deep browser features (password managers, VPNs, <code>webRequest</code>) don't.
+      </p>
+
+      <div class="card">
+        <div id="drop">
+          <strong>Drop a .zip or .crx file here</strong>
+          <div class="install-row" style="justify-content: center">
+            <label class="btn">Choose a file<input id="file" type="file" accept=".zip,.crx" hidden /></label>
+            <label class="btn">Load an unpacked folder<input id="folder" type="file" webkitdirectory hidden /></label>
+          </div>
+        </div>
+        <div class="install-row">
+          <input id="store-id" type="text" placeholder="Chrome Web Store link or extension id" aria-label="Chrome Web Store link or extension id" />
+          <button id="store-btn" class="btn primary">Add from Web Store</button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+
+      <div class="search-row">
+        <h2>Installed</h2>
+        <button id="reload-pages" class="btn" title="Reload all open tabs so new extensions apply">Reload open tabs</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <script>
+      if (window.BT) {
+        const host = BT.host;
+        const status = document.getElementById("status");
+        const say = (msg, err = false) => {
+          status.textContent = msg;
+          status.className = err ? "err" : "";
+        };
+        const level = { full: "works", partial: "partial", none: "not supported" };
+
+        async function run(label, fn) {
+          say(label);
+          try {
+            const rec = await fn();
+            await BT.afterInstall(rec);
+            const unsupported = (rec.support || []).filter((s) => s.level === "none").map((s) => s.perm);
+            say(
+              `Installed ${rec.name}.` + (unsupported.length ? ` Not supported here: ${unsupported.join(", ")}. Parts of it may not work.` : "")
+            );
+            render();
+          } catch (e) {
+            console.error(e);
+            say(e.message || String(e), true);
+          }
+        }
+
+        document.getElementById("file").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          if (f) run(`Installing ${f.name}…`, () => BT.installer.installFromFile(f));
+          e.target.value = "";
+        });
+        document.getElementById("folder").addEventListener("change", (e) => {
+          const files = e.target.files;
+          if (files.length) run("Loading folder…", () => BT.installer.installFromFolder(files));
+          e.target.value = "";
+        });
+        document.getElementById("store-btn").addEventListener("click", () => {
+          const v = document.getElementById("store-id").value.trim();
+          if (v) run("Downloading from the Chrome Web Store…", () => BT.installer.installFromWebStore(v));
+        });
+        document.getElementById("store-id").addEventListener("keydown", (e) => e.key === "Enter" && document.getElementById("store-btn").click());
+        const drop = document.getElementById("drop");
+        drop.addEventListener("dragover", (e) => (e.preventDefault(), drop.classList.add("over")));
+        drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+        drop.addEventListener("drop", (e) => {
+          e.preventDefault();
+          drop.classList.remove("over");
+          const f = e.dataTransfer.files[0];
+          if (f) run(`Installing ${f.name}…`, () => BT.installer.installFromFile(f));
+        });
+        document.getElementById("reload-pages").addEventListener("click", () => {
+          for (const t of host.browser.listTabs()) if (/^https?:/.test(t.url)) host.browser.reloadTab(t.id);
+          say("Reloaded open tabs.");
+        });
+
+        function render() {
+          const exts = [...host.exts.values()].sort((a, b) => (a.record.builtin === b.record.builtin ? a.name.localeCompare(b.name) : a.record.builtin ? 1 : -1));
+          const list = document.getElementById("list");
+          if (!exts.length) {
+            list.replaceChildren(h("div", { class: "card empty" }, "No extensions installed yet."));
+            return;
+          }
+          list.replaceChildren(
+            ...exts.map((ext) => {
+              const m = ext.manifest;
+              const rec = ext.record;
+              const icon = BT.extIcon(ext, 48);
+              const options = (m.options_ui && m.options_ui.page) || m.options_page;
+              const desc = host.exts.get(ext.id) && (m.description || "").replace(/__MSG_(\w+)__/g, (_, k) => (ext.messages[k.toLowerCase()] || {}).message || "");
+              const support = rec.support || [];
+              return h(
+                "div",
+                { class: "card ext-card" + (rec.enabled ? "" : " off") },
+                h(
+                  "div",
+                  { class: "row" },
+                  icon ? h("img", { class: "ext-icon", src: icon, alt: "" }) : h("div", { class: "ext-icon letter" }, ext.name[0]),
+                  h(
+                    "div",
+                    { class: "grow" },
+                    h("div", { class: "name" }, ext.name),
+                    h("div", { class: "meta" }, `v${m.version} · Manifest V${m.manifest_version || 2}${rec.builtin ? " · built-in" : ""} · ${rec.source}`)
+                  ),
+                  toggle(rec.enabled, async (on) => {
+                    await host.setEnabled(ext.id, on);
+                    render();
+                  }, `Turn ${ext.name} on or off`)
+                ),
+                desc ? h("p", { class: "desc" }, desc) : null,
+                h(
+                  "div",
+                  { class: "actions" },
+                  options && rec.enabled ? h("button", { class: "btn", onclick: () => host.openOptions(ext.id) }, "Options") : null,
+                  h("button", { class: "btn", onclick: async () => (await host.reload(ext.id), render(), say(`Reloaded ${ext.name}.`)) }, "Reload"),
+                  h(
+                    "button",
+                    {
+                      class: "btn danger",
+                      onclick: async () => {
+                        if (!confirm(`Remove ${ext.name}? Its settings and data are deleted too.`)) return;
+                        await host.uninstall(ext.id);
+                        render();
+                        say(`Removed ${ext.name}.`);
+                      },
+                    },
+                    "Remove"
+                  )
+                ),
+                support.length
+                  ? h(
+                      "details",
+                      {},
+                      h("summary", {}, "Permissions and what works"),
+                      h(
+                        "div",
+                        { style: "margin-top:8px" },
+                        support.map((s) => h("span", { class: `tag ${s.level}`, title: level[s.level] }, `${s.perm} · ${level[s.level]}`))
+                      )
+                    )
+                  : null,
+                ext.errors.length
+                  ? h(
+                      "details",
+                      {},
+                      h("summary", { style: "color:var(--danger)" }, `${ext.errors.length} error${ext.errors.length > 1 ? "s" : ""}`),
+                      h("div", { class: "errors" }, ext.errors.map((e) => `[${new Date(e.time).toLocaleTimeString()}] ${e.message}\n\n`).join("")),
+                      h(
+                        "button",
+                        {
+                          class: "btn",
+                          style: "margin-top:8px",
+                          onclick: () => {
+                            ext.errors.length = 0;
+                            rec.errors = [];
+                            BTDB_put(rec);
+                            render();
+                          },
+                        },
+                        "Clear errors"
+                      )
+                    )
+                  : null,
+                h("div", { class: "meta", style: "margin-top:10px" }, `ID ${ext.id}`)
+              );
+            })
+          );
+        }
+        const BTDB_put = (rec) => parent.BTDB.put("extensions", rec.id, rec);
+        render();
+        const off = host.onChange(() => render());
+        window.addEventListener("pagehide", off);
+      }
+    </script>
+  </body>
+</html>

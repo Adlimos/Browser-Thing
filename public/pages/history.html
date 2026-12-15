@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>History</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+    <style>
+      .bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .bar input {
+        flex: 1;
+      }
+      .day {
+        font-weight: 600;
+        margin: 22px 0 8px;
+        color: var(--muted);
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .item:hover {
+        background: var(--chrome-2);
+      }
+      .item time {
+        color: var(--muted);
+        font-size: 12px;
+        width: 64px;
+        flex: none;
+      }
+      .item img {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      .item a {
+        color: var(--text);
+        text-decoration: none;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .item a:hover {
+        text-decoration: underline;
+      }
+      .item .host {
+        color: var(--muted);
+        font-size: 12px;
+        flex: none;
+      }
+      .item .x {
+        margin-left: auto;
+        opacity: 0;
+      }
+      .item:hover .x,
+      .item .x:focus-visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>History</h1>
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search history" aria-label="Search history" />
+        <button id="clear" class="btn danger">Clear all</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <script>
+      if (window.BT) {
+        let items = BT.history;
+        const render = () => {
+          const q = document.getElementById("q").value.trim().toLowerCase();
+          const shown = items.filter((i) => !q || i.url.toLowerCase().includes(q) || (i.title || "").toLowerCase().includes(q)).slice(0, 500);
+          const list = document.getElementById("list");
+          if (!shown.length) return list.replaceChildren(h("div", { class: "empty" }, q ? "Nothing matches." : "No history yet."));
+          const out = [];
+          let lastDay = "";
+          for (const it of shown) {
+            const d = new Date(it.time);
+            const day = d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+            if (day !== lastDay) out.push(h("div", { class: "day" }, day)), (lastDay = day);
+            let host = "";
+            try {
+              host = new URL(it.url).hostname;
+            } catch {}
+            out.push(
+              h(
+                "div",
+                { class: "item" },
+                h("time", {}, d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })),
+                h("img", { src: favicon(it.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") }),
+                h("a", { href: "#", title: it.url, onclick: (e) => (e.preventDefault(), BT.open(it.url, e.ctrlKey || e.metaKey)) }, it.title || it.url),
+                h("span", { class: "host" }, host),
+                h(
+                  "button",
+                  {
+                    class: "icon-btn small x",
+                    "aria-label": "Remove from history",
+                    title: "Remove",
+                    onclick: async () => {
+                      items = items.filter((x) => x !== it);
+                      await BT.setHistory(items);
+                      render();
+                    },
+                  },
+                  "✕"
+                )
+              )
+            );
+          }
+          list.replaceChildren(...out);
+        };
+        document.getElementById("q").addEventListener("input", render);
+        document.getElementById("clear").addEventListener("click", async () => {
+          if (!confirm("Clear all browsing history?")) return;
+          items = [];
+          await BT.setHistory([]);
+          render();
+        });
+        render();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>About Browser-Thing</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <div class="row" style="gap: 18px; margin-bottom: 18px">
+        <img src="/favicon.svg" alt="" width="64" height="64" />
+        <div>
+          <h1>Browser-Thing</h1>
+          <p class="lead" style="margin: 0">A browser that runs inside a web page, with Chrome extension support.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top: 0">How it works</h2>
+        <p>
+          Each tab loads sites through <a href="#" data-u="https://github.com/titaniumnetwork-dev/Ultraviolet">Ultraviolet</a>, an open-source web proxy that
+          runs in a service worker. Traffic is tunnelled to the server over <a href="#" data-u="https://github.com/MercuryWorkshop/wisp-protocol">Wisp</a> and
+          encrypted end to end by the libcurl.js (or Epoxy) transport.
+        </p>
+        <p>
+          Extensions are unpacked into your browser's storage. Their content scripts are injected into proxied pages, their popups and background pages run in
+          hidden frames, and a <code>chrome.*</code> layer connects them. Network rules from <code>declarativeNetRequest</code> are applied in the service worker.
+        </p>
+        <h2>What extensions can do here</h2>
+        <p><span class="tag full">works</span> content scripts and CSS, storage, i18n, runtime and tabs messaging, ports, popups, options pages, background pages and MV3 service workers, alarms, declarativeNetRequest, scripting, offscreen documents, side panels.</p>
+        <p><span class="tag partial">partial</span> context menus (no menu shown), windows (one window), commands (no shortcuts), notifications (shown as toasts).</p>
+        <p><span class="tag none">not supported</span> webRequest, cookies, history, bookmarks, downloads, identity, proxy, debugger, native messaging.</p>
+        <h2>Keyboard shortcuts</h2>
+        <p>
+          Ctrl+T new tab · Ctrl+Shift+T reopen closed tab · Ctrl+W close tab · Ctrl+L address bar · Ctrl+R reload · Ctrl+D bookmark · Ctrl+H history ·
+          Ctrl+Tab next tab · Ctrl+1…9 go to tab · Alt+←/→ back/forward
+        </p>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll("a[data-u]").forEach((a) =>
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.BT && BT.open(a.dataset.u, true);
+        })
+      );
+    </script>
+  </body>
+</html>

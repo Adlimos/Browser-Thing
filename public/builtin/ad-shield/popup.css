@@ -1,0 +1,7 @@
+body { font: 13px system-ui, sans-serif; margin: 0; padding: 14px 16px; width: 260px; background: #1b1e25; color: #e8eaef; }
+header { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 8px; }
+header img { width: 22px; height: 22px; }
+.muted { color: #9aa1ae; margin: 4px 0 10px; word-break: break-all; }
+.small { font-size: 12px; margin-bottom: 0; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #262a33; border-radius: 10px; cursor: pointer; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: #8ab4ff; }

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Shield",
+  "version": "1.0.0",
+  "description": "Blocks common ad and tracking servers and hides leftover ad boxes. Pause it on a site from its toolbar button.",
+  "permissions": ["declarativeNetRequest", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ads", "enabled": true, "path": "rules.json" }]
+  },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["cosmetic.js"], "run_at": "document_start" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Ad Shield", "default_icon": "icon.svg" },
+  "icons": { "128": "icon.svg" }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>New Tab</title>
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/page-common.js"></script>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background:
+          radial-gradient(1200px 600px at 20% -10%, rgba(138, 180, 255, 0.14), transparent 60%),
+          radial-gradient(900px 500px at 110% 110%, rgba(180, 138, 255, 0.12), transparent 60%),
+          var(--bg);
+      }
+      main {
+        width: min(640px, 92vw);
+        margin-top: -8vh;
+        text-align: center;
+      }
+      #clock {
+        font-size: 64px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      #date {
+        color: var(--muted);
+        margin: 0 0 28px;
+      }
+      form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 50px;
+        padding: 0 8px 0 20px;
+        border-radius: 25px;
+        background: var(--chrome-2);
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+      }
+      form:focus-within {
+        border-color: var(--accent);
+      }
+      form input {
+        flex: 1;
+        border: 0 !important;
+        background: none !important;
+        outline: 0 !important;
+        font-size: 16px !important;
+        padding: 0 !important;
+      }
+      #tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 10px;
+        margin-top: 32px;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 8px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid transparent;
+      }
+      .tile:hover,
+      .tile:focus-visible {
+        background: var(--chrome-2);
+        border-color: var(--line);
+        outline: 0;
+      }
+      .tile .ico {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--chrome-2);
+        display: grid;
+        place-items: center;
+      }
+      .tile img {
+        width: 22px;
+        height: 22px;
+      }
+      .tile span {
+        font-size: 12px;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      footer {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p id="clock"></p>
+      <p id="date"></p>
+      <form id="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <input id="q" placeholder="Search the web or type a URL" aria-label="Search" autocomplete="off" spellcheck="false" />
+      </form>
+      <div id="tiles"></div>
+      <footer><a href="#" id="ext-link">Extensions</a> · <a href="#" id="settings-link">Settings</a></footer>
+    </main>
+    <script>
+      if (window.BT) {
+        const tick = () => {
+          const d = new Date();
+          document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+          document.getElementById("date").textContent = d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+        };
+        tick();
+        setInterval(tick, 10000);
+        const engine = BT.SEARCH[BT.settings.searchEngine] || BT.SEARCH.duckduckgo;
+        document.getElementById("q").placeholder = `Search ${engine.name} or type a URL`;
+        document.getElementById("search").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = document.getElementById("q").value;
+          if (v.trim()) BT.open(v);
+        });
+        document.getElementById("ext-link").addEventListener("click", (e) => (e.preventDefault(), BT.openInternal("extensions")));
+        document.getElementById("settings-link").addEventListener("click", (e) => (e.preventDefault(), BT.openInternal("settings")));
+
+        // Tiles: bookmarks first, then most-visited sites, then a few defaults.
+        const counts = new Map();
+        for (const hItem of BT.history) {
+          try {
+            const o = new URL(hItem.url).origin;
+            counts.set(o, (counts.get(o) || 0) + 1);
+          } catch {}
+        }
+        const tiles = [];
+        const seen = new Set();
+        const add = (url, title) => {
+          let key;
+          try {
+            key = new URL(url).origin;
+          } catch {
+            return;
+          }
+          if (seen.has(key) || tiles.length >= 8) return;
+          seen.add(key);
+          tiles.push({ url, title });
+        };
+        for (const b of BT.bookmarks) add(b.url, b.title);
+        for (const [o] of [...counts].sort((a, b) => b[1] - a[1])) add(o, new URL(o).hostname.replace(/^www\./, ""));
+        for (const [u, t] of [
+          ["https://en.wikipedia.org/", "Wikipedia"],
+          ["https://github.com/", "GitHub"],
+          ["https://news.ycombinator.com/", "Hacker News"],
+          ["https://www.reddit.com/", "Reddit"],
+        ])
+          add(u, t);
+        document.getElementById("tiles").replaceChildren(
+          ...tiles.map((t) =>
+            h(
+              "a",
+              { class: "tile", href: "#", title: t.url, onclick: (e) => (e.preventDefault(), BT.open(t.url, e.ctrlKey || e.metaKey)) },
+              h("span", { class: "ico" }, h("img", { src: favicon(t.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") })),
+              h("span", {}, t.title)
+            )
+          )
+        );
+      }
+    </script>
+  </body>
+</html>

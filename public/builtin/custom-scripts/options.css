@@ -1,0 +1,24 @@
+body { margin: 0; background: #0e1014; color: #e8eaef; font: 14px/1.45 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+header img { width: 48px; height: 48px; }
+header div { flex: 1; }
+h1 { margin: 0; font-size: 24px; }
+.muted { color: #9aa1ae; margin: 4px 0 0; }
+button { font: inherit; border: 1px solid #2c323d; background: #1f232b; color: #e8eaef; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
+button:hover { background: #262b35; }
+button.primary { background: #3dd68c; border-color: #3dd68c; color: #0b2a1a; font-weight: 600; }
+.script { background: #1b1e25; border: 1px solid #2c323d; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.top { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.name { flex: 1; font-weight: 600; font-size: 15px; }
+.on { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; color: #9aa1ae; font-size: 12px; margin-bottom: 8px; }
+.on, .top label { flex-direction: row; color: #e8eaef; font-size: 14px; margin: 0; }
+input[type=text], select, textarea { font: inherit; color: #e8eaef; background: #0f1217; border: 1px solid #2c323d; border-radius: 8px; padding: 7px 10px; }
+textarea { font: 13px ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+input[type=checkbox] { width: 17px; height: 17px; accent-color: #3dd68c; }
+.del { color: #ff7b7b; }
+.saved { min-height: 18px; font-size: 12px; margin: 0; }
+code { color: #c9d1ff; }
+:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 1px; }

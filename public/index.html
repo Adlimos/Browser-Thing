@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser-Thing</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="chrome">
+        <div id="tabstrip">
+          <div id="tabs" role="tablist" aria-label="Tabs"></div>
+          <button id="new-tab" class="icon-btn" title="New tab (Ctrl+T)" aria-label="New tab">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div id="toolbar">
+          <button id="back" class="icon-btn" title="Back (Alt+Left)" aria-label="Back">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button id="forward" class="icon-btn" title="Forward (Alt+Right)" aria-label="Forward">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+          <button id="reload" class="icon-btn" title="Reload (Ctrl+R)" aria-label="Reload">
+            <svg class="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg>
+            <svg class="i-stop" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <button id="home" class="icon-btn" title="Home" aria-label="Home">
+            <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" /></svg>
+          </button>
+          <form id="omnibox-form" autocomplete="off">
+            <span id="site-icon" aria-hidden="true"></span>
+            <input id="omnibox" spellcheck="false" placeholder="Search or type a web address" aria-label="Address and search bar" />
+            <button id="star" type="button" class="icon-btn small" title="Bookmark this tab (Ctrl+D)" aria-label="Bookmark this tab">
+              <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z" /></svg>
+            </button>
+            <ul id="suggestions" role="listbox" hidden></ul>
+          </form>
+          <div id="ext-actions"></div>
+          <button id="ext-menu-btn" class="icon-btn" title="Extensions" aria-label="Extensions">
+            <svg viewBox="0 0 24 24"><path d="M10 3.5a2 2 0 0 1 4 0V5h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" /></svg>
+          </button>
+          <button id="menu-btn" class="icon-btn" title="Menu" aria-label="Menu">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="12" cy="19" r="1.4" /></svg>
+          </button>
+        </div>
+        <nav id="bookmarks-bar" aria-label="Bookmarks"></nav>
+        <div id="progress"></div>
+      </header>
+
+      <main id="content">
+        <div id="frames"></div>
+        <aside id="sidepanel" hidden>
+          <div class="sidepanel-head">
+            <span id="sidepanel-title"></span>
+            <button id="sidepanel-close" class="icon-btn small" aria-label="Close side panel">
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      <div id="ext-menu" class="dropdown" hidden></div>
+      <div id="main-menu" class="dropdown" hidden>
+        <button data-cmd="newtab">New tab <kbd>Ctrl+T</kbd></button>
+        <hr />
+        <button data-cmd="history">History</button>
+        <button data-cmd="bookmarks">Bookmarks</button>
+        <button data-cmd="extensions">Extensions</button>
+        <hr />
+        <button data-cmd="settings">Settings</button>
+        <button data-cmd="about">About Browser-Thing</button>
+      </div>
+      <div id="popup" class="dropdown" hidden></div>
+      <div id="toasts" aria-live="polite"></div>
+      <div id="hidden-frames" hidden></div>
+      <div id="boot">
+        <div class="boot-card">
+          <div class="boot-logo"></div>
+          <p id="boot-msg">Starting Browser-Thing…</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv-config.js"></script>
+    <script src="/baremux/index.js"></script>
+    <script src="/vendor/jszip/jszip.min.js"></script>
+    <script src="/ext/idb.js"></script>
+    <script src="/ext/host.js"></script>
+    <script src="/ext/api.js"></script>
+    <script src="/ext/installer.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

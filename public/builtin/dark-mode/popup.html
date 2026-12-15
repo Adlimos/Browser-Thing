@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px system-ui, sans-serif; margin: 0; padding: 14px 16px; width: 250px; background: #1b1e25; color: #e8eaef; }
+      header { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 10px; }
+      header img { width: 22px; height: 22px; }
+      .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #262a33; border-radius: 10px; cursor: pointer; margin-bottom: 8px; }
+      .switch-row span { word-break: break-all; }
+      input[type=checkbox] { width: 18px; height: 18px; accent-color: #8ab4ff; flex: none; }
+    </style>
+  </head>
+  <body>
+    <header><img src="icon.svg" alt="" /><strong>Dark Mode</strong></header>
+    <label class="switch-row"><span>On for all sites</span><input id="all" type="checkbox" /></label>
+    <label class="switch-row"><span id="site-label">On for this site</span><input id="site" type="checkbox" /></label>
+    <script src="popup.js"></script>
+  </body>
+</html>
