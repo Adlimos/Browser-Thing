@@ -5,7 +5,7 @@
 // so extensions don't crash just by touching them.
 (function () {
   const ORIGIN = location.origin;
-  const EXTFS = "/extfs/";
+  const EXTFS = self.__bt$base + "extfs/";
   const { toRealm, plain, localizeString, compileMatcher } = BTHostUtil;
 
   function BTMakeApi(host, ctx) {

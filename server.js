@@ -2,7 +2,9 @@
 // - serves the browser UI from ./public
 // - serves the open-source proxy pieces (Ultraviolet, bare-mux, transports) from node_modules
 // - runs a Wisp server on /wisp/ that the in-browser proxy tunnels traffic through
-// - offers /api/webstore/:id to download an extension's .crx from the Chrome Web Store
+//
+// WISP_ONLY=1 runs just the Wisp server, for when the UI is hosted elsewhere
+// (GitHub Pages). See README.md.
 
 import express from "express";
 import { createServer } from "node:http";
@@ -26,52 +28,39 @@ wisp.options.allow_private_ips = process.env.ALLOW_LOCAL === "1";
 wisp.options.allow_loopback_ips = process.env.ALLOW_LOCAL === "1";
 wisp.options.allow_udp_streams = false;
 
+const WISP_ONLY = process.env.WISP_ONLY === "1";
+
 const app = express();
 app.disable("x-powered-by");
 
-// The proxied page's UV handler, with our extension runtime glued around it.
-// Order matters: ext/pre.js grabs untouched browser APIs before UV hooks them,
-// then UV's handler runs, then ext/runtime.js injects content scripts.
-let handlerCache = null;
-app.get("/uv/uv.handler.js", async (_req, res) => {
-  if (!handlerCache || process.env.NODE_ENV !== "production") {
-    const [pre, handler, runtime] = await Promise.all([
-      readFile(join(__dirname, "public/ext/pre.js"), "utf8"),
-      readFile(join(uvPath, "uv.handler.js"), "utf8"),
-      readFile(join(__dirname, "public/ext/runtime.js"), "utf8"),
-    ]);
-    handlerCache = `${pre}\n;\n${handler}\n;\n${runtime}`;
-  }
-  res.type("application/javascript").send(handlerCache);
-});
+if (WISP_ONLY) {
+  app.get("/", (_req, res) => res.type("text/plain").send("Browser-Thing Wisp server. Point the browser at wss://<this host>/wisp/\n"));
+} else {
+  // The proxied page's UV handler, with our extension runtime glued around it.
+  // Order matters: ext/pre.js grabs untouched browser APIs before UV hooks them,
+  // then UV's handler runs, then ext/runtime.js injects content scripts.
+  let handlerCache = null;
+  app.get("/uv/uv.handler.js", async (_req, res) => {
+    if (!handlerCache || process.env.NODE_ENV !== "production") {
+      const [pre, handler, runtime] = await Promise.all([
+        readFile(join(__dirname, "public/ext/pre.js"), "utf8"),
+        readFile(join(uvPath, "uv.handler.js"), "utf8"),
+        readFile(join(__dirname, "public/ext/runtime.js"), "utf8"),
+      ]);
+      handlerCache = `${pre}\n;\n${handler}\n;\n${runtime}`;
+    }
+    res.type("application/javascript").send(handlerCache);
+  });
 
-app.use("/uv/", express.static(uvPath, { index: false }));
-app.use("/baremux/", express.static(baremuxPath));
-app.use("/epoxy/", express.static(nm("@mercuryworkshop/epoxy-transport/dist")));
-app.use("/libcurl/", express.static(nm("@mercuryworkshop/libcurl-transport/dist")));
-app.use("/vendor/jszip/", express.static(nm("jszip/dist")));
-app.use(express.static(join(__dirname, "public"), { extensions: ["html"] }));
+  app.use("/uv/", express.static(uvPath, { index: false }));
+  app.use("/baremux/", express.static(baremuxPath));
+  app.use("/epoxy/", express.static(nm("@mercuryworkshop/epoxy-transport/dist")));
+  app.use("/libcurl/", express.static(nm("@mercuryworkshop/libcurl-transport/dist")));
+  app.use("/vendor/jszip/", express.static(nm("jszip/dist")));
+  app.use(express.static(join(__dirname, "public"), { extensions: ["html"] }));
+}
 
-// Download an extension package from the Chrome Web Store by its 32-letter id.
-app.get("/api/webstore/:id", async (req, res) => {
-  const id = String(req.params.id || "").toLowerCase();
-  if (!/^[a-p]{32}$/.test(id)) return res.status(400).json({ error: "That isn't a valid extension id." });
-  const url =
-    "https://clients2.google.com/service/update2/crx?response=redirect&acceptformat=crx2,crx3" +
-    `&prodversion=131.0.0.0&x=id%3D${id}%26installsource%3Dondemand%26uc`;
-  try {
-    const r = await fetch(url, { redirect: "follow" });
-    if (!r.ok) return res.status(502).json({ error: `Web Store answered ${r.status}.` });
-    const buf = Buffer.from(await r.arrayBuffer());
-    if (buf.length < 16) return res.status(404).json({ error: "No package found for that id." });
-    res.type("application/x-chrome-extension").send(buf);
-  } catch (e) {
-    res.status(502).json({ error: `Couldn't reach the Web Store: ${e.message}` });
-  }
-});
-
-// Unknown paths fall back to the browser shell.
-app.use((_req, res) => res.status(404).sendFile(join(__dirname, "public/index.html")));
+app.use((_req, res) => res.status(404).type("text/plain").send("Not found"));
 
 const server = createServer(app);
 server.on("upgrade", (req, socket, head) => {
@@ -80,7 +69,8 @@ server.on("upgrade", (req, socket, head) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Browser-Thing running at http://localhost:${PORT}`);
+  if (WISP_ONLY) console.log(`Browser-Thing Wisp server on ws://localhost:${PORT}/wisp/`);
+  else console.log(`Browser-Thing running at http://localhost:${PORT}`);
 });
 
 for (const sig of ["SIGINT", "SIGTERM"]) {

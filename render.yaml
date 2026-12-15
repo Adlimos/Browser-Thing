@@ -1,0 +1,15 @@
+# Render Blueprint for the Wisp proxy server only (the browser UI is on
+# GitHub Pages). New → Blueprint in Render, pick this repository.
+services:
+  - type: web
+    name: browser-thing-wisp
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: WISP_ONLY
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"

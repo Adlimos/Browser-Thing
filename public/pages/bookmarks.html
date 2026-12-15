@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <title>Bookmarks</title>
-    <link rel="stylesheet" href="/css/pages.css" />
-    <script src="/js/page-common.js"></script>
+    <link rel="stylesheet" href="../css/pages.css" />
+    <script src="../js/page-common.js"></script>
     <style>
       .bm {
         display: flex;
@@ -52,7 +52,7 @@
               h(
                 "div",
                 { class: "bm" },
-                h("img", { src: favicon(b.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") }),
+                h("img", { src: favicon(b.url), alt: "", onerror: (e) => (e.target.src = "../img/globe.svg") }),
                 h("input", { type: "text", class: "t", value: b.title, "aria-label": "Bookmark name", onchange: (e) => ((b.title = e.target.value), persist()) }),
                 h("input", { type: "text", class: "u", value: b.url, "aria-label": "Bookmark address", onchange: (e) => ((b.url = BT.toUrl(e.target.value) || b.url), persist()) }),
                 h("button", { class: "btn", onclick: () => BT.open(b.url, true) }, "Open"),

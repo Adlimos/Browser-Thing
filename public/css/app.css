@@ -248,14 +248,14 @@ svg {
   background-size: 15px;
 }
 #site-icon[data-kind="secure"] {
-  background-image: url("/img/lock.svg");
+  background-image: url("../img/lock.svg");
 }
 #site-icon[data-kind="plain"] {
-  background-image: url("/img/info.svg");
+  background-image: url("../img/info.svg");
 }
 #site-icon[data-kind="internal"],
 #site-icon[data-kind="ext"] {
-  background-image: url("/favicon.svg");
+  background-image: url("../favicon.svg");
 }
 #omnibox {
   flex: 1;
@@ -604,16 +604,61 @@ svg {
   text-align: center;
   color: var(--muted);
 }
+#boot-msg {
+  max-width: 460px;
+  margin-inline: auto;
+}
 .boot-logo {
   width: 64px;
   height: 64px;
   margin: 0 auto 16px;
-  background: url("/favicon.svg") center / contain no-repeat;
+  background: url("../favicon.svg") center / contain no-repeat;
   animation: pulse 1.6s ease-in-out infinite;
 }
 #boot.error .boot-logo {
   animation: none;
   filter: grayscale(1);
+}
+#boot-wisp {
+  display: grid;
+  gap: 10px;
+  width: min(420px, 90vw);
+  margin: 8px auto 0;
+  text-align: left;
+}
+#boot-wisp[hidden] {
+  display: none;
+}
+#boot-wisp input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+.boot-actions {
+  display: flex;
+  gap: 8px;
+}
+#boot-wisp .btn {
+  border: 1px solid var(--line);
+  background: var(--chrome);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+#boot-wisp .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+#boot-wisp .btn[hidden] {
+  display: none;
 }
 #boot.error #boot-msg {
   color: var(--danger);

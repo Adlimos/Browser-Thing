@@ -8,7 +8,7 @@
 //   - stores chrome.storage data and fires onChanged
 (function () {
   const ORIGIN = location.origin;
-  const EXTFS = "/extfs/";
+  const EXTFS = self.__bt$base + "extfs/";
 
   // ---------- helpers ----------
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");

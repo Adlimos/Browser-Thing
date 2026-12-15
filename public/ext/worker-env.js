@@ -3,7 +3,7 @@
 // skipWaiting, and the install/activate events.
 (function () {
   const loaded = new Set();
-  const extId = (/^\/extfs\/([^/]+)\//.exec(location.pathname) || [])[1];
+  const extId = (/\/extfs\/([^/]+)\//.exec(location.pathname) || [])[1];
   self.importScripts = function (...urls) {
     for (const u of urls) {
       const abs = new URL(u, location.href).href;

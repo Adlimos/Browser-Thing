@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <title>Settings</title>
-    <link rel="stylesheet" href="/css/pages.css" />
-    <script src="/js/page-common.js"></script>
+    <link rel="stylesheet" href="../css/pages.css" />
+    <script src="../js/page-common.js"></script>
     <style>
       .setting {
         display: flex;
@@ -63,7 +63,31 @@
           setting("Reopen tabs on start", "Bring back the tabs you had open last time.", toggle(s.restoreTabs, (v) => BT.setSettings({ restoreTabs: v }), "Reopen tabs on start"))
         );
 
+        const wispInput = h("input", {
+          type: "text",
+          value: s.wispUrl || "",
+          placeholder: BT.wispUrl || "wss://your-server/wisp/",
+          spellcheck: "false",
+          "aria-label": "Proxy server address",
+          style: "width:300px",
+          onchange: async (e) => {
+            let url = "";
+            try {
+              url = BT.normalizeWisp(e.target.value);
+            } catch (err) {
+              return BT.toast({ title: "That address doesn't look right", message: err.message });
+            }
+            if (url) {
+              const res = await BT.checkWisp(url);
+              if (!res.ok) BT.toast({ title: "Saved, but the server didn't answer", message: `${url}: ${res.why}.` });
+              else saved("Proxy server saved. Reload tabs to use it.");
+            } else saved("Using the default proxy server.");
+            e.target.value = url;
+            await BT.setSettings({ wispUrl: url });
+          },
+        });
         document.getElementById("proxy").append(
+          setting("Proxy server (Wisp)", "The server that fetches websites for you. Leave empty to use the one this copy was set up with.", wispInput),
           setting(
             "Transport",
             "How the proxy reaches websites. Both encrypt traffic end to end through the Wisp server. Epoxy can stop responding when several sites fail to connect at once; if pages stop loading with it, switch back.",

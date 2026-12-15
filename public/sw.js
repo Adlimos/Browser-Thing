@@ -1,12 +1,13 @@
 /* global UVServiceWorker, __uv$config, BTDB, BTNet */
 // Service worker: runs the Ultraviolet proxy, serves installed extensions'
-// files under /extfs/<id>/..., and applies extensions' network rules
+// files under <base>extfs/<id>/..., and applies extensions' network rules
 // (declarativeNetRequest) to proxied requests.
-importScripts("/uv/uv.bundle.js", "/uv-config.js", "/uv/uv.sw.js", "/ext/idb.js", "/ext/netrules.js");
+importScripts("uv/uv.bundle.js", "uv-config.js", "uv/uv.sw.js", "ext/idb.js", "ext/netrules.js");
 
 const uv = new UVServiceWorker();
 const PREFIX = __uv$config.prefix;
-const EXTFS = "/extfs/";
+const BASE = self.__bt$base;
+const EXTFS = BASE + "extfs/";
 
 let compiledRules = null;
 const initiatorCache = new Map();
@@ -46,7 +47,7 @@ async function serveExtFile(rest) {
   const headers = { "content-type": type, "cache-control": "no-cache" };
   if (type.startsWith("text/html")) {
     // Give every extension page (popup, options, background) the chrome.* API.
-    const shim = `<script src="/ext/page-shim.js" data-ext-id="${id}"></script>`;
+    const shim = `<script src="${BASE}ext/page-shim.js" data-ext-id="${id}"></script>`;
     let html = await rec.blob.text();
     const head = /<head[^>]*>/i.exec(html);
     const root = /<html[^>]*>/i.exec(html);

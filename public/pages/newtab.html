@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <title>New Tab</title>
-    <link rel="stylesheet" href="/css/pages.css" />
-    <script src="/js/page-common.js"></script>
+    <link rel="stylesheet" href="../css/pages.css" />
+    <script src="../js/page-common.js"></script>
     <style>
       body {
         display: grid;
@@ -166,7 +166,7 @@
             h(
               "a",
               { class: "tile", href: "#", title: t.url, onclick: (e) => (e.preventDefault(), BT.open(t.url, e.ctrlKey || e.metaKey)) },
-              h("span", { class: "ico" }, h("img", { src: favicon(t.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") })),
+              h("span", { class: "ico" }, h("img", { src: favicon(t.url), alt: "", onerror: (e) => (e.target.src = "../img/globe.svg") })),
               h("span", {}, t.title)
             )
           )

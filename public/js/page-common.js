@@ -33,10 +33,10 @@
   window.favicon = (url) => {
     try {
       const u = new URL(url);
-      if (!/^https?:$/.test(u.protocol)) return "/favicon.svg";
+      if (!/^https?:$/.test(u.protocol)) return "../favicon.svg";
       return location.origin + parent.__uv$config.prefix + parent.__uv$config.encodeUrl(u.origin + "/favicon.ico");
     } catch {
-      return "/img/globe.svg";
+      return "../img/globe.svg";
     }
   };
 })();

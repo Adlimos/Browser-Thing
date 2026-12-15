@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <title>History</title>
-    <link rel="stylesheet" href="/css/pages.css" />
-    <script src="/js/page-common.js"></script>
+    <link rel="stylesheet" href="../css/pages.css" />
+    <script src="../js/page-common.js"></script>
     <style>
       .bar {
         display: flex;
@@ -97,7 +97,7 @@
                 "div",
                 { class: "item" },
                 h("time", {}, d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })),
-                h("img", { src: favicon(it.url), alt: "", onerror: (e) => (e.target.src = "/img/globe.svg") }),
+                h("img", { src: favicon(it.url), alt: "", onerror: (e) => (e.target.src = "../img/globe.svg") }),
                 h("a", { href: "#", title: it.url, onclick: (e) => (e.preventDefault(), BT.open(it.url, e.ctrlKey || e.metaKey)) }, it.title || it.url),
                 h("span", { class: "host" }, host),
                 h(

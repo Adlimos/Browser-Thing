@@ -129,7 +129,7 @@
     const esc = (s) => s.replace(/"/g, "&quot;");
     if (bg.service_worker) {
       const type = bg.type === "module" ? ' type="module"' : "";
-      return `<!doctype html><html><head><meta charset="utf-8"><script src="/ext/worker-env.js"></script><script src="/${esc(bg.service_worker.replace(/^\/+/, ""))}"${type}></script></head><body></body></html>`;
+      return `<!doctype html><html><head><meta charset="utf-8"><script src="../../ext/worker-env.js"></script><script src="/${esc(bg.service_worker.replace(/^\/+/, ""))}"${type}></script></head><body></body></html>`;
     }
     if (bg.scripts) {
       return `<!doctype html><html><head><meta charset="utf-8">${bg.scripts.map((s) => `<script src="/${esc(s.replace(/^\/+/, ""))}"></script>`).join("")}</head><body></body></html>`;
@@ -147,15 +147,15 @@
     const id = knownId || (await computeId(manifest, `${manifest.name}|${builtin ? "builtin" : source}`));
     const previous = await BTDB.get("extensions", id);
 
-    // Base path for the generated background page: scripts are referenced from
-    // /extfs/<id>/, so rewrite the absolute "/x.js" paths to relative ones.
+    // The background page is served from <base>extfs/<id>/, so its script
+    // paths are made relative to that folder.
     const bgHtml = backgroundPage(manifest);
 
     await BTDB.delPrefix("files", `${id}/`);
     const entries = [];
     for (const [path, blob] of files) entries.push([`${id}/${path}`, { blob, type: mimeOf(path) }]);
     if (bgHtml) {
-      const html = bgHtml.replace(/src="\/(?!ext\/)/g, 'src="');
+      const html = bgHtml.replace(/src="\//g, 'src="');
       entries.push([`${id}/__bt_background.html`, { blob: new Blob([html], { type: "text/html" }), type: "text/html" }]);
     } else if (manifest.background && manifest.background.page) {
       // MV2 background.page: alias it so the host can always load __bt_background.html
@@ -213,25 +213,29 @@
   async function installFromWebStore(input) {
     const m = /([a-p]{32})/.exec(String(input).toLowerCase());
     if (!m) throw new Error("Paste a Chrome Web Store link or a 32-letter extension id.");
-    const res = await fetch(`/api/webstore/${m[1]}`);
-    if (!res.ok) {
-      let msg = `Download failed (${res.status}).`;
-      try {
-        msg = (await res.json()).error || msg;
-      } catch {
-        /* ignore */
-      }
-      throw new Error(msg);
+    // Download through the proxy, because Google's servers don't allow
+    // cross-site requests from pages.
+    const url =
+      "https://clients2.google.com/service/update2/crx?response=redirect&acceptformat=crx2,crx3" +
+      `&prodversion=131.0.0.0&x=id%3D${m[1]}%26installsource%3Dondemand%26uc`;
+    let res;
+    try {
+      res = await new BareMux.BareClient().fetch(url);
+    } catch (e) {
+      throw new Error(`Couldn't reach the Web Store: ${e.message || e}`);
     }
-    const buf = stripCrxHeader(await res.arrayBuffer());
+    if (!res.ok) throw new Error(`The Web Store answered ${res.status}.`);
+    const data = await res.arrayBuffer();
+    if (data.byteLength < 16) throw new Error("No package found for that id.");
+    const buf = stripCrxHeader(data);
     return install(await filesFromZip(buf), { source: "webstore", knownId: m[1] });
   }
 
-  // Built-in extensions ship as plain folders under /builtin/<name>/ with a files.json list.
+  // Built-in extensions ship as plain folders under builtin/<name>/ with a files.json list.
   async function installBuiltin(name) {
-    const list = await (await fetch(`/builtin/${name}/files.json`)).json();
+    const list = await (await fetch(`${self.__bt$base}builtin/${name}/files.json`)).json();
     const files = new Map();
-    for (const p of list) files.set(p, await (await fetch(`/builtin/${name}/${p}`)).blob());
+    for (const p of list) files.set(p, await (await fetch(`${self.__bt$base}builtin/${name}/${p}`)).blob());
     return install(files, { source: "builtin", builtin: true });
   }
 

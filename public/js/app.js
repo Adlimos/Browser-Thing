@@ -5,6 +5,8 @@
 (function () {
   const ORIGIN = location.origin;
   const PREFIX = __uv$config.prefix;
+  const BASE = self.__bt$base;
+  const EXTFS = BASE + "extfs/";
   const $ = (s) => document.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -28,6 +30,7 @@
     searchEngine: "duckduckgo",
     homepage: "bt://newtab",
     transport: "libcurl",
+    wispUrl: "",
     showBookmarksBar: true,
     theme: "dark",
     restoreTabs: true,
@@ -67,10 +70,10 @@
   function frameSrc(url) {
     if (url.startsWith("bt://")) {
       const [name, rest = ""] = url.slice(5).split(/(?=[?#])/);
-      return INTERNAL.includes(name) ? `/pages/${name}.html${rest}` : "/pages/newtab.html";
+      return INTERNAL.includes(name) ? `${BASE}pages/${name}.html${rest}` : `${BASE}pages/newtab.html`;
     }
-    if (url.startsWith("chrome-extension://")) return "/extfs/" + url.slice("chrome-extension://".length);
-    if (url.startsWith(ORIGIN + "/extfs/")) return url.slice(ORIGIN.length);
+    if (url.startsWith("chrome-extension://")) return EXTFS + url.slice("chrome-extension://".length);
+    if (url.startsWith(ORIGIN + EXTFS)) return url.slice(ORIGIN.length);
     if (url === "about:blank") return "about:blank";
     return PREFIX + __uv$config.encodeUrl(url);
   }
@@ -78,8 +81,8 @@
   function displayUrlFromLocation(loc) {
     const p = loc.pathname;
     if (p.startsWith(PREFIX)) return host.toRealUrl(loc.href);
-    if (p.startsWith("/pages/")) return "bt://" + p.slice(7).replace(/\.html$/, "") + loc.search + loc.hash;
-    if (p.startsWith("/extfs/")) return "chrome-extension://" + p.slice(7) + loc.search + loc.hash;
+    if (p.startsWith(BASE + "pages/")) return "bt://" + p.slice(BASE.length + 6).replace(/\.html$/, "") + loc.search + loc.hash;
+    if (p.startsWith(EXTFS)) return "chrome-extension://" + p.slice(EXTFS.length) + loc.search + loc.hash;
     return null;
   }
 
@@ -102,7 +105,7 @@
       return icons[best];
     };
     const p = pick((m.action || m.browser_action || m.page_action || {}).default_icon) || pick(m.icons);
-    return p ? `/extfs/${ext.id}/${String(p).replace(/^\/+/, "")}` : null;
+    return p ? `${EXTFS}${ext.id}/${String(p).replace(/^\/+/, "")}` : null;
   }
 
   // ---------- persistence ----------
@@ -276,7 +279,7 @@
   }
 
   function findFavicon(w, url) {
-    if (url.startsWith("bt://")) return "/favicon.svg";
+    if (url.startsWith("bt://")) return BASE + "favicon.svg";
     try {
       const link = w.document.querySelector('link[rel~="icon" i], link[rel="shortcut icon" i], link[rel="apple-touch-icon" i]');
       if (link) {
@@ -332,7 +335,7 @@
   }
 
   // ---------- rendering ----------
-  const GLOBE = "/img/globe.svg";
+  const GLOBE = BASE + "img/globe.svg";
   function renderTabs() {
     const box = $("#tabs");
     box.replaceChildren(
@@ -457,7 +460,7 @@
     const ext = host.exts.get(extId);
     if (!ext) return;
     if (ext.openPanelOnActionClick && (ext.sidePanelPath || (ext.manifest.side_panel || {}).default_path)) {
-      openSidePanel(extId, `/extfs/${extId}/${(ext.sidePanelPath || ext.manifest.side_panel.default_path).replace(/^\/+/, "")}`);
+      openSidePanel(extId, `${EXTFS}${extId}/${(ext.sidePanelPath || ext.manifest.side_panel.default_path).replace(/^\/+/, "")}`);
       return;
     }
     popupAnchor = anchor || $("#ext-menu-btn");
@@ -788,13 +791,18 @@
     get settings() {
       return { ...state.settings };
     },
+    get wispUrl() {
+      return wispUrl();
+    },
+    normalizeWisp,
+    checkWisp,
     async setSettings(patch) {
-      const before = state.settings.transport;
+      const before = { transport: state.settings.transport, wisp: wispUrl() };
       Object.assign(state.settings, patch);
       await save("settings", state.settings);
       applyTheme();
       renderBookmarks();
-      if (patch.transport && patch.transport !== before) await setupTransport();
+      if (state.settings.transport !== before.transport || wispUrl() !== before.wisp) await setupTransport();
     },
     get bookmarks() {
       return state.bookmarks.map((b) => ({ ...b }));
@@ -847,11 +855,61 @@
 
   // ---------- proxy transport ----------
   let muxConn = null;
+
+  // Turns "my-server.onrender.com", "https://my-server.onrender.com" and so on
+  // into a full wss://.../wisp/ address.
+  function normalizeWisp(input) {
+    let s = String(input || "").trim();
+    if (!s) return "";
+    if (!/^[a-z]+:\/\//i.test(s)) s = (/^(localhost|127\.|\[::1\])/.test(s) ? "ws://" : "wss://") + s;
+    const u = new URL(s);
+    if (u.protocol === "https:") u.protocol = "wss:";
+    else if (u.protocol === "http:") u.protocol = "ws:";
+    if (u.protocol !== "wss:" && u.protocol !== "ws:") throw new Error("The address must start with wss://, ws://, https:// or http://.");
+    if (u.pathname === "/" || u.pathname === "") u.pathname = "/wisp/";
+    else if (!u.pathname.endsWith("/")) u.pathname += "/";
+    return u.href;
+  }
+
+  // The settings value wins, then the address this copy was built with, then
+  // the server that serves these files (when it's node server.js).
+  function wispUrl() {
+    if (state.settings.wispUrl) return state.settings.wispUrl;
+    const built = self.__bt$wisp;
+    if (built === "same-origin") return `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
+    return built ? normalizeWisp(built) : "";
+  }
+
+  // Opens a WebSocket to the Wisp server to see whether it answers.
+  function checkWisp(url, timeout = 8000) {
+    return new Promise((resolve) => {
+      let ws;
+      const done = (ok, why) => {
+        clearTimeout(timer);
+        try {
+          ws.close();
+        } catch {
+          /* ignore */
+        }
+        resolve({ ok, why });
+      };
+      const timer = setTimeout(() => done(false, "it didn't answer in time"), timeout);
+      try {
+        ws = new WebSocket(url);
+      } catch (e) {
+        return done(false, e.message);
+      }
+      ws.onopen = () => done(true);
+      ws.onerror = () => done(false, "the connection was refused");
+    });
+  }
+
   async function setupTransport() {
-    const wisp = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
-    muxConn = muxConn || new BareMux.BareMuxConnection("/baremux/worker.js");
-    if (state.settings.transport === "epoxy") await muxConn.setTransport("/epoxy/index.mjs", [{ wisp }]);
-    else await muxConn.setTransport("/libcurl/index.mjs", [{ websocket: wisp }]);
+    const wisp = wispUrl();
+    if (!wisp) throw new Error("No proxy server is set.");
+    muxConn = muxConn || new BareMux.BareMuxConnection(BASE + "baremux/worker.js");
+    if (state.settings.transport === "epoxy") await muxConn.setTransport(BASE + "epoxy/index.mjs", [{ wisp }]);
+    else await muxConn.setTransport(BASE + "libcurl/index.mjs", [{ websocket: wisp }]);
     // Send one throwaway request so the transport finishes loading (WASM)
     // before pages fire lots of requests at once.
     const warm = new BareMux.BareClient().fetch("http://warmup.invalid/").catch(() => null);
@@ -860,7 +918,7 @@
 
   async function setupServiceWorker() {
     if (!("serviceWorker" in navigator)) throw new Error("This browser doesn't support service workers, which Browser-Thing needs.");
-    await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    await navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE });
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
       await new Promise((r) => {
@@ -965,6 +1023,52 @@
     await save("builtinsVersion", BUILTINS_VERSION);
   }
 
+  // On a static host (GitHub Pages) the Wisp server lives somewhere else. Ask
+  // for its address when none is set, or when it doesn't answer.
+  async function askForWispIfNeeded(msg) {
+    let problem = null;
+    const current = wispUrl();
+    if (current) {
+      msg("Connecting to the proxy server…");
+      const res = await checkWisp(current);
+      if (res.ok) return;
+      problem = `Couldn't reach the proxy server at ${current}: ${res.why}. It may be waking up (free hosts sleep), so try again in a moment, or enter another address.`;
+    }
+    const form = $("#boot-wisp");
+    const input = $("#boot-wisp-url");
+    const skip = $("#boot-wisp-skip");
+    input.value = state.settings.wispUrl || (self.__bt$wisp !== "same-origin" ? self.__bt$wisp || "" : "");
+    msg(problem || "Browser-Thing needs a proxy server (Wisp) to load websites. Enter its address. The README explains how to run one for free.");
+    skip.hidden = !problem;
+    form.hidden = false;
+    input.focus();
+    await new Promise((resolve) => {
+      skip.onclick = () => resolve();
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        let url;
+        try {
+          url = normalizeWisp(input.value);
+        } catch (err) {
+          msg(`That address doesn't look right: ${err.message}`);
+          return;
+        }
+        msg(`Connecting to ${url}…`);
+        const res = await checkWisp(url);
+        if (!res.ok) {
+          msg(`Couldn't reach ${url}: ${res.why}.`);
+          skip.hidden = false;
+          return;
+        }
+        state.settings.wispUrl = url;
+        await save("settings", state.settings);
+        resolve();
+      };
+    });
+    form.hidden = true;
+    msg("Starting the proxy…");
+  }
+
   async function boot() {
     const msg = (t) => ($("#boot-msg").textContent = t);
     try {
@@ -979,6 +1083,7 @@
       wire();
       msg("Starting the proxy…");
       await setupServiceWorker();
+      await askForWispIfNeeded(msg);
       await setupTransport();
       msg("Loading extensions…");
       await installBuiltinsIfNeeded();

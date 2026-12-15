@@ -2,7 +2,7 @@
 
 A web browser that runs inside a web page. It has tabs, an address bar, bookmarks, history, and support for **Chrome extensions**.
 
-Sites load through [Ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet), an open-source web proxy that runs in a service worker. Traffic is tunnelled to this server over [Wisp](https://github.com/MercuryWorkshop/wisp-protocol) and encrypted end to end by [libcurl.js](https://github.com/MercuryWorkshop/CurlTransport) (or [Epoxy](https://github.com/MercuryWorkshop/EpoxyTransport)). On top of that sits an extension engine that installs real Chrome extensions and gives them a `chrome.*` API.
+Sites load through [Ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet), an open-source web proxy that runs in a service worker. Traffic is tunnelled to a small server over [Wisp](https://github.com/MercuryWorkshop/wisp-protocol) and encrypted end to end by [libcurl.js](https://github.com/MercuryWorkshop/CurlTransport) (or [Epoxy](https://github.com/MercuryWorkshop/EpoxyTransport)). On top of that sits an extension engine that installs real Chrome extensions and gives them a `chrome.*` API.
 
 ## Run it
 
@@ -34,7 +34,7 @@ Open the puzzle icon, then **Manage extensions**. You can install from:
 
 - a **.zip** or **.crx** file (drag it in, or choose it)
 - an **unpacked folder** (like Chrome's "Load unpacked")
-- a **Chrome Web Store** link or extension id. The server downloads the package for you.
+- a **Chrome Web Store** link or extension id. The package is downloaded through the proxy.
 
 Three extensions come built in. They're ordinary Chrome extensions in `public/builtin/`, so they double as examples:
 
@@ -63,8 +63,8 @@ So page tweakers, dark modes, translators, reading tools and `declarativeNetRequ
 
 ### How it works
 
-- **Installing** unpacks the extension into IndexedDB. The service worker (`public/sw.js`) serves its files at `/extfs/<id>/…`.
-- **Content scripts**: Ultraviolet injects a handler script into every proxied page. `server.js` wraps that handler with `public/ext/pre.js` and `public/ext/runtime.js`, which hand each new page to the extension host. The host injects matching scripts and styles at `document_start`, `document_end` or `document_idle`. Extension code goes through Ultraviolet's rewriter, so `location` and similar values show the real site.
+- **Installing** unpacks the extension into IndexedDB. The service worker (`public/sw.js`) serves its files at `extfs/<id>/…`.
+- **Content scripts**: Ultraviolet injects a handler script into every proxied page. `server.js` (or the build script) wraps that handler with `public/ext/pre.js` and `public/ext/runtime.js`, which hand each new page to the extension host. The host injects matching scripts and styles at `document_start`, `document_end` or `document_idle`. Extension code goes through Ultraviolet's rewriter, so `location` and similar values show the real site.
 - **The host** (`public/ext/host.js`) lives in the top window. It keeps every extension context (content scripts, popups, background pages) connected for messaging, ports, storage and events. `public/ext/api.js` builds the `chrome.*` object each context sees.
 - **Background pages and MV3 service workers** run in hidden iframes. `public/ext/worker-env.js` adds what a service worker script expects, such as `importScripts`, `registration` and install/activate events.
 - **Network rules** from `declarativeNetRequest` are matched in the service worker (`public/ext/netrules.js`) before a request reaches the proxy.
@@ -72,23 +72,46 @@ So page tweakers, dark modes, translators, reading tools and `declarativeNetRequ
 ## Project layout
 
 ```
-server.js               Express server, Wisp server, Web Store download route
+server.js               Express server + Wisp server (WISP_ONLY=1: just Wisp)
+scripts/build.js        builds the static site into dist/ for GitHub Pages
+render.yaml             Render blueprint for the Wisp server
+.github/workflows/      deploys dist/ to GitHub Pages
 public/
   index.html            the browser window
   js/app.js             tabs, address bar, toolbar, popups, bookmarks, history
   css/                  styles for the browser and its pages
   pages/                bt:// pages (new tab, extensions, settings, history, ...)
   sw.js                 service worker: proxy + extension files + network rules
-  uv-config.js          Ultraviolet settings
+  uv-config.js          Ultraviolet settings (works out the site's base path)
+  config.js             which Wisp server to use
   ext/                  the extension engine (host, chrome.* API, installer, ...)
   builtin/              the built-in extensions
 ```
 
 ## Hosting it
 
-Browser-Thing is a plain Node server, so any host that runs Node and allows WebSockets works (Render, Railway, Fly.io, a VPS, ...). Serve it over **HTTPS**, because service workers only run on secure origins (or `localhost`).
+The browser itself is static files, but the proxy needs a **Wisp server**, a small WebSocket server that opens connections to websites for it. Static hosts like GitHub Pages can't run that, so there are two ways to host Browser-Thing.
 
-The server refuses to proxy to private and loopback addresses, so it can't be used to reach the machine it runs on. `ALLOW_LOCAL=1` turns that off for local testing only. Note that anyone who can open your site can browse through it, so think about who you share the link with.
+### All in one
+
+Run `npm start` on any host that runs Node and allows WebSockets (Render, Railway, Fly.io, a VPS, ...). It serves the browser and the Wisp server together.
+
+### GitHub Pages + a separate Wisp server
+
+1. **Start the Wisp server.** On [Render](https://render.com): New → Blueprint, pick this repository, and it uses `render.yaml` to create a free web service that runs `node server.js` with `WISP_ONLY=1`. Its address is `wss://<your-service>.onrender.com/wisp/`. Any other Node host works the same way.
+2. **Turn on Pages.** In the GitHub repository, open Settings → Pages and set Source to **GitHub Actions**.
+3. **Tell the build where the server is (optional).** In Settings → Secrets and variables → Actions → Variables, add `WISP_URL` with the address from step 1. If you skip this, the browser asks for the address on first start, and it can be changed any time in `bt://settings` → Proxy.
+4. Push, or run the **Deploy to GitHub Pages** workflow by hand. The site appears at `https://<user>.github.io/<repo>/`.
+
+To build the static site yourself: `WISP_URL=wss://… npm run build`, then upload `dist/` anywhere. It works from any folder of a site, not only the root.
+
+Free Render services go to sleep when idle, so the first page after a break can take up to a minute. If the browser can't reach the server at start, it says so and offers to continue anyway.
+
+### Safety
+
+Serve the browser over **HTTPS**, because service workers only run on secure origins (or `localhost`).
+
+The Wisp server refuses to connect to private and loopback addresses, so it can't be used to reach the machine it runs on. `ALLOW_LOCAL=1` turns that off for local testing only. Anyone who knows your Wisp server's address can browse through it, so think about who you share it with.
 
 ## Credits and licence
 
