@@ -1,12 +1,32 @@
 {
   "manifest_version": 3,
   "name": "Dark Mode",
-  "version": "1.0.0",
-  "description": "Turns bright websites dark. Switch it off for any site, or everywhere, from its toolbar button.",
-  "permissions": ["storage", "tabs"],
-  "content_scripts": [
-    { "matches": ["<all_urls>"], "js": ["dark.js"], "css": ["dark.css"], "run_at": "document_start" }
+  "version": "1.1.0",
+  "description": "Turns bright websites dark. Sites that are already dark are left alone. Switch it off for any site, or everywhere, from its toolbar button.",
+  "permissions": [
+    "storage",
+    "tabs"
   ],
-  "action": { "default_popup": "popup.html", "default_title": "Dark Mode", "default_icon": "icon.svg" },
-  "icons": { "128": "icon.svg" }
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "dark.js"
+      ],
+      "css": [
+        "dark.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dark Mode",
+    "default_icon": "icon.svg"
+  },
+  "icons": {
+    "128": "icon.svg"
+  }
 }

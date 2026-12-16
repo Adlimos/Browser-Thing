@@ -36,7 +36,7 @@
     restoreTabs: true,
   };
   const BUILTINS = ["ad-shield", "dark-mode", "custom-scripts"];
-  const BUILTINS_VERSION = 1;
+  const BUILTINS_VERSION = 2;
   const INTERNAL = ["newtab", "extensions", "settings", "history", "bookmarks", "about"];
 
   const state = {
@@ -1011,10 +1011,17 @@
   async function installBuiltinsIfNeeded() {
     const v = await BTDB.get("kv", "builtinsVersion");
     if (v === BUILTINS_VERSION) return;
+    // First start: install them all. After an update: only refresh the ones
+    // still installed, so removed ones stay removed.
+    const installed = v == null ? null : new Set((await BTDB.entries("extensions")).map(([, r]) => r).filter((r) => r.builtin).map((r) => r.name));
     for (const name of BUILTINS) {
       try {
+        if (installed) {
+          const m = await (await fetch(`${BASE}builtin/${name}/manifest.json`)).json();
+          if (!installed.has(m.name)) continue;
+        }
         const rec = await BTInstaller.installBuiltin(name);
-        if (!state.pinned.includes(rec.id)) state.pinned.push(rec.id);
+        if (!installed && !state.pinned.includes(rec.id)) state.pinned.push(rec.id);
       } catch (e) {
         console.warn(`[browser-thing] couldn't install built-in ${name}`, e);
       }

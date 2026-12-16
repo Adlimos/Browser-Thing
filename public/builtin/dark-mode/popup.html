@@ -8,6 +8,7 @@
       header img { width: 22px; height: 22px; }
       .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #262a33; border-radius: 10px; cursor: pointer; margin-bottom: 8px; }
       .switch-row span { word-break: break-all; }
+      .note { color: #9198a6; margin: 2px 2px 0; }
       input[type=checkbox] { width: 18px; height: 18px; accent-color: #8ab4ff; flex: none; }
     </style>
   </head>
@@ -15,6 +16,7 @@
     <header><img src="icon.svg" alt="" /><strong>Dark Mode</strong></header>
     <label class="switch-row"><span>On for all sites</span><input id="all" type="checkbox" /></label>
     <label class="switch-row"><span id="site-label">On for this site</span><input id="site" type="checkbox" /></label>
+    <p class="note" id="note" hidden>This site is already dark, so it's left as it is. Tick the box to invert it anyway.</p>
     <script src="popup.js"></script>
   </body>
 </html>

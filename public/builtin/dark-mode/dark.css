@@ -2,6 +2,7 @@ html.bt-dark-mode {
   filter: invert(0.9) hue-rotate(180deg) !important;
   background: #fff !important;
 }
+/* Turn pictures back so they keep their real colours. */
 html.bt-dark-mode img,
 html.bt-dark-mode video,
 html.bt-dark-mode picture,
@@ -10,6 +11,11 @@ html.bt-dark-mode iframe,
 html.bt-dark-mode embed,
 html.bt-dark-mode object,
 html.bt-dark-mode svg image,
+html.bt-dark-mode .bt-dm-keep,
 html.bt-dark-mode [style*="background-image"] {
   filter: invert(1) hue-rotate(180deg) !important;
+}
+/* ...but not twice, inside something that was already turned back. */
+html.bt-dark-mode :is(.bt-dm-keep, [style*="background-image"], picture) :is(img, video, picture, canvas, iframe, embed, object, .bt-dm-keep, [style*="background-image"]) {
+  filter: none !important;
 }

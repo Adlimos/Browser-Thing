@@ -6,17 +6,22 @@
   } catch (e) {}
   const all = document.getElementById("all");
   const site = document.getElementById("site");
-  const s = await chrome.storage.local.get({ enabled: true, off: [] });
+  const note = document.getElementById("note");
+  const s = await chrome.storage.local.get({ enabled: true, off: [], on: [], darkSites: {} });
+  const alreadyDark = !!s.darkSites[host];
   all.checked = s.enabled;
-  site.checked = !s.off.includes(host);
+  site.checked = !s.off.includes(host) && (!alreadyDark || s.on.includes(host));
   site.disabled = !host || !s.enabled;
   if (host) document.getElementById("site-label").textContent = `On for ${host}`;
+  note.hidden = !alreadyDark;
   all.addEventListener("change", async () => {
     await chrome.storage.local.set({ enabled: all.checked });
     site.disabled = !host || !all.checked;
   });
   site.addEventListener("change", async () => {
-    const { off } = await chrome.storage.local.get({ off: [] });
-    await chrome.storage.local.set({ off: site.checked ? off.filter((h) => h !== host) : [...new Set([...off, host])] });
+    const { off, on } = await chrome.storage.local.get({ off: [], on: [] });
+    const without = (list) => list.filter((h) => h !== host);
+    if (site.checked) await chrome.storage.local.set({ off: without(off), on: alreadyDark ? [...new Set([...on, host])] : without(on) });
+    else await chrome.storage.local.set({ off: [...new Set([...off, host])], on: without(on) });
   });
 })();
