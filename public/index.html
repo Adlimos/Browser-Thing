@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Browser-Thing</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#171a20" />
     <link rel="stylesheet" href="css/app.css" />
   </head>
   <body>
@@ -71,6 +74,7 @@
         <button data-cmd="extensions">Extensions</button>
         <hr />
         <button data-cmd="settings">Settings</button>
+        <button data-cmd="install" hidden>Install as app</button>
         <button data-cmd="about">About Browser-Thing</button>
       </div>
       <div id="popup" class="dropdown" hidden></div>

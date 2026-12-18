@@ -27,6 +27,7 @@ Use a recent Chrome, Edge or Firefox. The proxy needs service workers, and the t
 - **Bookmarks bar**, plus **History**, **Settings**, **Extensions** and **About** pages (`bt://history`, `bt://settings`, ...).
 - **Keyboard shortcuts**: Ctrl+T, Ctrl+W, Ctrl+Shift+T, Ctrl+L, Ctrl+R, Ctrl+D, Ctrl+H, Ctrl+Tab, Ctrl+1…9, and Alt+←/→.
 - **Restores your tabs** when you come back, and has a light and a dark theme.
+- **Installs as an app** in Chrome and Edge (menu → Install as app, or the install icon in the address bar), so it opens in its own window like a normal program.
 
 ## Extensions
 

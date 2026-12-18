@@ -933,6 +933,26 @@
     }
   }
 
+  // ---------- install as an app (Chrome, Edge) ----------
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    $('#main-menu [data-cmd="install"]').hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    $('#main-menu [data-cmd="install"]').hidden = true;
+    toast({ title: "Installed", message: "Browser-Thing now opens in its own window from your apps." });
+  });
+  async function installApp() {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice.catch(() => null);
+    installPrompt = null;
+    $('#main-menu [data-cmd="install"]').hidden = true;
+  }
+
   // ---------- wiring ----------
   function wire() {
     $("#new-tab").addEventListener("click", () => {
@@ -987,6 +1007,7 @@
       if (!cmd) return;
       closeDropdowns();
       if (cmd === "newtab") createTab();
+      else if (cmd === "install") installApp();
       else openInternal(cmd);
     });
     $("#sidepanel-close").addEventListener("click", closeSidePanel);
